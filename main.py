@@ -1,6 +1,14 @@
+"""
+Main module for executing the Wikipedia Race program.
+
+This script serves as the entry point for the Wikipedia Race AI application.
+It coordinates the setup process via a user interface service, validates the
+configuration, and initiates the Wikipedia race process based on user-defined
+start and end pages. The results of the race are printed upon completion.
+"""
+import sys
 from wikipedia_race import WikipediaRace
 from ui_service import ui_service
-import sys
 
 # TODO check AI answer for validity (only choose from link list)
 

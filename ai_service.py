@@ -1,8 +1,16 @@
+"""
+A module designed for generating responses to progress through a Wikipedia Race
+and for automatically selecting suitable start and end pages for the race.
+
+The module uses AI-driven functionality to navigate on Wikipedia pages during a race.
+To ensure the desired outcomes, it validates inputs and outputs against specific Pydantic models.
+The system also supports automatic page pair generation based on predefined difficulty levels.
+"""
 from google import genai
+from google.genai.errors import ServerError
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
-from google.genai.errors import ServerError
 
 from models import PageDifficulty
 
@@ -11,8 +19,10 @@ load_dotenv()
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
 
 class WikipediaRaceResponse(BaseModel):
-    next_page_title: str = Field(description="The title of the next Wikipedia page to visit. You are only allowed to choose a page from the provided list of links.")
-    reasoning: str = Field(description="Really Short and concise reasoning behind choosing this next page. Maximum 35 words")
+    next_page_title: str = Field(description="The title of the next Wikipedia page to visit. "
+                                             "You are only allowed to choose a page from the provided list of links.")
+    reasoning: str = Field(description="Really Short and concise reasoning behind "
+                                       "choosing this next page. Maximum 35 words")
 
 class AutomaticPagesResponse(BaseModel):
     start_page: str = Field(description="A Wikipedia page title to start the race.")
@@ -27,7 +37,8 @@ class AiService:
         stop=stop_after_attempt(5),
         wait=wait_exponential(multiplier=1, min=2, max=10),
         retry=retry_if_exception_type(ServerError),
-        before_sleep=lambda retry_state: print(f"Model overloaded, retrying in {retry_state.next_action.sleep} seconds...")
+        before_sleep=lambda retry_state: print(f"Model overloaded, "
+                                               f"retrying in {retry_state.next_action.sleep} seconds...")
     )
     def ask_ai_next_step(self, end_page_title: str, current_page_title: str, cur_links: list[str], history: list[str]) -> WikipediaRaceResponse:
         too_often_visited = []

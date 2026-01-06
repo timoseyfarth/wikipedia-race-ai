@@ -1,5 +1,14 @@
-import wikipedia
+"""
+A module for navigating Wikipedia pages in a simulated "race" from a start page to an end page.
+
+This module provides a class `WikipediaRace` to navigate between Wikipedia pages by
+leveraging AI for decision-making while maintaining a record of visited pages and the
+reasoning for navigating to each page. It allows validating pages, querying page content,
+and using AI-assisted suggestions to simulate a path from the start to the end page.
+"""
+import sys
 import time
+import wikipedia
 from ai_service import ai_service
 
 class WikipediaRace:
@@ -8,7 +17,7 @@ class WikipediaRace:
         self.end_page_title = end_page_title
         self.language = language
         wikipedia.set_lang(self.language)
-        
+
         self.next_page_title = None
 
         self.cur_page = None
@@ -23,13 +32,13 @@ class WikipediaRace:
             self.end_page_title = self.validate_page_exists(self.end_page_title, "End")
         except Exception as e:
             print(f"Invalid page title! Exiting... ({e})")
-            exit(1)
+            sys.exit(1)
 
 
         print("Checking validity...")
         if self.start_page_title == self.end_page_title:
             print("Start and end page are the same! Exiting...")
-            exit(1)
+            sys.exit(1)
 
     @staticmethod
     def validate_page_exists(title: str, label: str) -> str:
@@ -44,7 +53,7 @@ class WikipediaRace:
         except wikipedia.exceptions.PageError as e:
             print(e)
             print(f"Error: {label} page '{title}' does not exist!")
-            raise Exception("Invalid page title!")
+            raise Exception("Invalid page title!") from e
 
     def execute_race(self):
         self.start_time = time.time()

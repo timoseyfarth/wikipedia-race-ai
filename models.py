@@ -1,3 +1,8 @@
+"""
+This module defines enumerations and a data class to manage the configuration and state of a race application.
+
+It provides enumerations for various states, modes, difficulty levels, and confirmation steps within the application.
+"""
 from enum import Enum, auto
 from dataclasses import dataclass
 

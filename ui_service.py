@@ -1,6 +1,13 @@
+"""
+This module provides a user interface service (`UiService`) to configure and
+set up a Wikipedia race game. The service facilitates language selection,
+mode configuration, and page validation (manual or AI-generated) for the
+race setup. It interacts with the user through a terminal-based interface
+powered by `questionary`.
+"""
+import sys
 import questionary
 import wikipedia
-import sys
 from models import State, Mode, RaceConfig, PageDifficulty, AutoStartRaceConfirmation
 from ai_service import ai_service
 
@@ -86,9 +93,10 @@ class UiService:
 
                 valid_title = self._validate_page_silent(start_page_input)
                 if not valid_title:
-                    print(f"Page '{start_page_input}' not found on Wikipedia. Please try another title.")
+                    print(f"Page '{start_page_input}' not found on Wikipedia. "
+                          f"Please try another title.")
                     continue
-                
+
                 start_page = valid_title
                 state = State.MANUAL_END
 
@@ -105,11 +113,12 @@ class UiService:
 
                 valid_title = self._validate_page_silent(end_page_input)
                 if not valid_title:
-                    print(f"Page '{end_page_input}' not found on Wikipedia. Please try another title.")
+                    print(f"Page '{end_page_input}' not found on Wikipedia. "
+                          f"Please try another title.")
                     continue
-                
+
                 end_page = valid_title
-                
+
                 if start_page == end_page:
                     print("Start and end page cannot be the same.")
                     state = State.MANUAL_START
@@ -131,29 +140,6 @@ class UiService:
                 print(f"Generating {difficulty} race pages using AI...")
                 state = State.AI_GENERATE
                 continue
-                # try:
-                #     auto_pages = ai_service.get_automatic_pages(difficulty=difficulty, language=selected_lang_str)
-                #
-                #     # Validate pages
-                #     valid_start = self._validate_page_silent(auto_pages.start_page)
-                #     valid_end = self._validate_page_silent(auto_pages.end_page)
-                #
-                #     if not valid_start or not valid_end:
-                #         print("AI generated non-existent pages. Retrying...")
-                #         ai_retries += 1
-                #         if ai_retries > ai_max_retries:
-                #             print(f"AI failed to generate valid pages after {ai_max_retries} attempts. Exiting...")
-                #             exit(1)
-                #         continue
-                #
-                #     start_page = valid_start
-                #     end_page = valid_end
-                #     state = State.AUTO_CONFIRM
-                #
-                # except Exception as e:
-                #     print(f"Error generating pages: {e}")
-                #     state = State.AUTO_DIFFICULTY
-                #     continue
 
             elif state == State.AI_GENERATE:
                 try:
@@ -167,8 +153,9 @@ class UiService:
                         print("AI generated non-existent pages. Retrying...")
                         ai_retries += 1
                         if ai_retries > ai_max_retries:
-                            print(f"AI failed to generate valid pages after {ai_max_retries} attempts. Exiting...")
-                            exit(1)
+                            print(f"AI failed to generate valid pages after "
+                                  f"{ai_max_retries} attempts. Exiting...")
+                            sys.exit(1)
                         continue
 
                     start_page = valid_start
@@ -180,14 +167,13 @@ class UiService:
                     state = State.AUTO_DIFFICULTY
                     continue
 
-
             elif state == State.AUTO_CONFIRM:
                 print("\n--- Proposed Wikipedia Race ---")
                 print("Fetching summaries...")
                 try:
                     start_summary = wikipedia.summary(start_page, sentences=2, auto_suggest=False)
                     end_summary = wikipedia.summary(end_page, sentences=2, auto_suggest=False)
-                    
+
                     print(f"\nSTART: {start_page}")
                     print(f"Summary: {start_summary}")
                     print(f"\nEND: {end_page}")
@@ -207,7 +193,10 @@ class UiService:
                 elif choice == AutoStartRaceConfirmation.REGENERATE.value:
                     print(f"Generating new {difficulty} race pages...")
                     try:
-                        auto_pages = ai_service.get_automatic_pages(difficulty=difficulty, language=selected_lang_str)
+                        auto_pages = ai_service.get_automatic_pages(
+                            difficulty=difficulty,
+                            language=selected_lang_str
+                        )
                         valid_start = self._validate_page_silent(auto_pages.start_page)
                         valid_end = self._validate_page_silent(auto_pages.end_page)
                         if not valid_start or not valid_end:
