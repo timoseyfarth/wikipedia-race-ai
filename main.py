@@ -1,0 +1,28 @@
+from wikipedia_race import WikipediaRace
+from ui_service import ui_service
+import sys
+
+# TODO check AI answer for validity (only choose from link list)
+
+def main():
+    print("Welcome to Wikipedia Race AI!")
+
+    config = ui_service.run_setup()
+
+    if not config.start_page or not config.end_page:
+        print("Invalid start or end page. Exiting.")
+        sys.exit(1)
+
+    # Validation is now handled in UiService
+    wikipedia_race = WikipediaRace(config.start_page, config.end_page, language=config.lang_code)
+
+    print("\n=== Starting Wikipedia Race ===")
+    print(f"Start page: {wikipedia_race.start_page_title}")
+    print(f"End page: {wikipedia_race.end_page_title}")
+
+    wikipedia_race.execute_race()
+    wikipedia_race.print_report()
+
+
+if __name__ == "__main__":
+    main()

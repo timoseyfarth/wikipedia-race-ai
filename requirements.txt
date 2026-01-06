@@ -1,0 +1,7 @@
+google-genai
+protobuf~=6.33.1
+wikipedia
+pydantic
+python-dotenv
+tenacity
+questionary
