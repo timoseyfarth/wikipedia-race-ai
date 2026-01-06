@@ -8,6 +8,8 @@ from models import PageDifficulty
 
 load_dotenv()
 
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
+
 class WikipediaRaceResponse(BaseModel):
     next_page_title: str = Field(description="The title of the next Wikipedia page to visit. You are only allowed to choose a page from the provided list of links.")
     reasoning: str = Field(description="Really Short and concise reasoning behind choosing this next page. Maximum 35 words")
@@ -19,7 +21,7 @@ class AutomaticPagesResponse(BaseModel):
 class AiService:
     def __init__(self):
         self.client = genai.Client()
-        self.model_name = "gemini-2.5-flash-lite"
+        self.model_name = DEFAULT_GEMINI_MODEL
 
     @retry(
         stop=stop_after_attempt(5),

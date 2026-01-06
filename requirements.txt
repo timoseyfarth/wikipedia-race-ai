@@ -1,7 +1,7 @@
-google-genai
+google-genai~=1.56.0
 protobuf~=6.33.1
-wikipedia
-pydantic
-python-dotenv
-tenacity
-questionary
+wikipedia~=1.4.0
+pydantic~=2.12.5
+python-dotenv~=1.2.1
+tenacity~=9.1.2
+questionary~=2.1.1
